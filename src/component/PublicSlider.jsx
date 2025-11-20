@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 // Images
@@ -20,47 +20,70 @@ const timelineData = [
   },
 ];
 
-const PublicTimeline = () => {
+const PublicTimelineCarousel = () => {
+  const [index, setIndex] = useState(0);
+
+  const handleNext = () => {
+    setIndex((prev) => (prev + 1) % timelineData.length);
+  };
+
+  const handlePrev = () => {
+    setIndex((prev) => (prev - 1 + timelineData.length) % timelineData.length);
+  };
+
   return (
     <div className="px-[5%] py-16 bg-black text-white">
       <h1 className="text-3xl lg:text-6xl font-bold text-center uppercase mb-8">
         Timeline
       </h1>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {timelineData.map((item, i) => (
-          <div
-            key={i}
-            className="bg-gray-900 rounded-xl shadow-lg overflow-hidden"
-          >
-            {item.type === "iframe" ? (
-              <iframe
-                className="w-full h-48"
-                src={item.media}
-                title={item.title}
-                frameBorder="0"
-                allowFullScreen
-              ></iframe>
-            ) : (
-              <Link>
-                <img
-                  src={item.media}
-                  alt={item.title}
-                  className="w-full h-48 object-cover"
-                />
-              </Link>
-            )}
+      <div className="relative w-full max-w-4xl mx-auto">
 
-            <div className="p-4">
-              <h1 className="font-bold text-lg mb-2">{item.title}</h1>
-              <div className="h-[3px] w-12 bg-red-500 mb-2"></div>
-              <p className="text-gray-300 text-sm">{item.location}</p>
-            </div>
+        {/* Carousel Card */}
+        <div className="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
+          {timelineData[index].type === "iframe" ? (
+            <iframe
+              className="w-full h-56 md:h-72"
+              src={timelineData[index].media}
+              title={timelineData[index].title}
+              frameBorder="0"
+              allowFullScreen
+            ></iframe>
+          ) : (
+            <Link>
+              <img
+                src={timelineData[index].media}
+                alt={timelineData[index].title}
+                className="w-full h-56 md:h-72 object-cover"
+              />
+            </Link>
+          )}
+
+          <div className="p-4">
+            <h1 className="font-bold text-lg mb-2">{timelineData[index].title}</h1>
+            <div className="h-[3px] w-12 bg-red-500 mb-2"></div>
+            <p className="text-gray-300 text-sm">{timelineData[index].location}</p>
           </div>
-        ))}
+        </div>
+
+        {/* Next / Previous Buttons */}
+        <button
+          onClick={handlePrev}
+          className="absolute top-1/2 left-0 -translate-y-1/2 bg-white/20 px-3 py-1 rounded hover:bg-white/40"
+        >
+          ‹
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="absolute top-1/2 right-0 -translate-y-1/2 bg-white/20 px-3 py-1 rounded hover:bg-white/40"
+        >
+          ›
+        </button>
+
       </div>
     </div>
   );
 };
 
-export default PublicTimeline;
+export default PublicTimelineCarousel;
